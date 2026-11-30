@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mother Africa Festival 2026 · 5e édition · 27 & 28 décembre · Abidjan</title>
+  <meta name="description" content="Mother Africa Festival, 5e édition anniversaire. Davido, Quavo, Niska, Theodora, Victony et plus encore les 27 et 28 décembre 2026 à Marcory Zone 4, Abidjan, Côte d'Ivoire.">
+  <meta name="theme-color" content="#0b3d24">
+  <meta property="og:title" content="Mother Africa Festival 2026 · 5e édition anniversaire">
+  <meta property="og:description" content="27 & 28 décembre 2026 · Marcory Zone 4, Abidjan. Billetterie ouverte.">
+  <meta property="og:image" content="assets/img/logo-rond.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo-rond.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    try { if (sessionStorage.getItem('maf-entre')) document.documentElement.classList.add('deja-entre'); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Mother Africa Festival 2026",
+    "startDate": "2026-12-27",
+    "endDate": "2026-12-28",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": { "@type": "Place", "name": "Marcory Zone 4", "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" } },
+    "image": "assets/img/logo-rond.jpg",
+    "organizer": { "@type": "Organization", "name": "KT7 Production" },
+    "offers": { "@type": "Offer", "url": "https://maf.tikerama.com", "priceCurrency": "XOF", "price": "40000", "availability": "https://schema.org/InStock" },
+    "performer": [
+      {"@type":"MusicGroup","name":"Davido"},{"@type":"MusicGroup","name":"Quavo"},{"@type":"MusicGroup","name":"Niska"},
+      {"@type":"MusicGroup","name":"Theodora"},{"@type":"MusicGroup","name":"Victony"},{"@type":"MusicGroup","name":"Emma'a"},
+      {"@type":"MusicGroup","name":"L2B"},{"@type":"MusicGroup","name":"La Mano 1.9"},{"@type":"MusicGroup","name":"Triangle des Bermudes"},
+      {"@type":"MusicGroup","name":"TRK"},{"@type":"MusicGroup","name":"Dopelym"},{"@type":"MusicGroup","name":"La B7"},
+      {"@type":"MusicGroup","name":"Miimii KDS"},{"@type":"MusicGroup","name":"Ntaba2London"},{"@type":"MusicGroup","name":"1T1 & Theomaa"}
+    ]
+  }
+  </script>
+</head>
+<body class="is-locked">
+
+  <!-- ===================== INTRO ===================== -->
+  <div class="intro" id="intro" role="dialog" aria-label="Bienvenue au Mother Africa Festival">
+    <svg class="intro__svg" id="intro-svg" aria-hidden="true"></svg>
+    <div class="intro__frame" id="intro-frame">
+      <p class="intro__ed"><span>5e édition</span><span>Anniversary</span></p>
+      <p class="intro__title" aria-hidden="true"><span class="intro__w">MOTHER</span><span class="intro__w">AFRICA</span></p>
+      <p class="intro__fest" aria-hidden="true">FESTIVAL</p>
+    </div>
+    <div class="intro__bottom">
+      <p class="intro__count"><span id="intro-pct">00</span>%</p>
+      <div class="intro__gate" id="intro-gate">
+        <button class="btn btn--orange btn--lg" data-entrer="son">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Entrer avec le son
+        </button>
+        <button class="btn btn--ghost btn--lg" data-entrer="silence">Entrer sans le son</button>
+      </div>
+      <p class="intro__info">27 &amp; 28 décembre 2026 · Abidjan</p>
+    </div>
+  </div>
+
+  <!-- Curseur personnalisé -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- Survol line-up : image qui suit le curseur -->
+  <div class="floatimg" id="floatimg" aria-hidden="true"><img src="" alt=""><span></span></div>
+
+  <!-- Barre de progression -->
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <!-- Confettis -->
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#lineup">Aller au line-up</a>
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header class="header" id="header">
+    <a href="#top" class="header__brand" aria-label="Mother Africa Festival, retour en haut">
+      <img src="assets/img/logo-rond.jpg" alt="" width="54" height="54">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#lineup">Line-up</a>
+      <a href="#billetterie">Billetterie</a>
+      <a href="#salons">Salons VIP</a>
+      <a href="#afterparty">After party</a>
+      <a href="#village">Village</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <button class="son" id="son-toggle" aria-pressed="false" aria-label="Activer le son" data-cursor="Son">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="son__txt">Son</span>
+    </button>
+    <a href="#billetterie" class="btn btn--orange header__cta magnetic">Prendre mon pass</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="stripes" id="stripes-hero" aria-hidden="true"></canvas>
+
+      <div class="hero__frame" id="hero-frame">
+        <p class="hero__ed"><span>5e édition</span><span>Anniversary</span><span>2026</span></p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__line"><span class="hero__word" data-letters>MOTHER</span></span>
+          <span class="hero__line"><span class="hero__word hero__word--o" data-letters>AFRICA</span></span>
+          <span class="visually-hidden">Festival</span>
+        </h1>
+        <p class="hero__fest" aria-hidden="true">FESTIVAL</p>
+      </div>
+
+      <div class="hero__bar" id="hero-bar">
+        <div class="hero__date">
+          <strong>27 &amp; 28 <em>déc.</em></strong>
+          <span>Marcory Zone 4 · Abidjan, Côte d'Ivoire</span>
+        </div>
+        <div class="countdown" aria-label="Compte à rebours avant le festival">
+          <div><strong data-cd="j">00</strong><span>Jours</span></div>
+          <div><strong data-cd="h">00</strong><span>Heures</span></div>
+          <div><strong data-cd="m">00</strong><span>Min</span></div>
+          <div><strong data-cd="s">00</strong><span>Sec</span></div>
+        </div>
+        <div class="hero__ctas">
+          <a href="#billetterie" class="btn btn--orange btn--lg magnetic">Prendre mon pass</a>
+          <a href="#lineup" class="btn btn--ghost btn--lg magnetic">Line-up</a>
+        </div>
+      </div>
+
+      <p class="hero__hint" aria-hidden="true">Bouge ta souris sur les vagues</p>
+    </section>
+
+    <!-- ===================== BANDEAUX CROISÉS ===================== -->
+    <div class="bands" aria-hidden="true">
+      <div class="band band--orange"><div class="band__track" data-band="1"></div></div>
+      <div class="band band--creme"><div class="band__track" data-band="-1"></div></div>
+    </div>
+
+    <!-- ===================== MANIFESTE ===================== -->
+    <section class="manifeste" id="manifeste" aria-labelledby="manifeste-title">
+      <div class="manifeste__sticky">
+        <div class="container">
+          <p class="kicker">Notre histoire</p>
+          <h2 id="manifeste-title" class="manifeste__text" data-words>Pour sa 5e édition, le Mother Africa Festival fait d'*Abidjan* le cœur battant du continent. Deux jours de *musique*, de *culture* et de *fierté*. Une seule mère : *l'Afrique.*</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="histoire" aria-label="Le festival en chiffres">
+      <div class="container histoire__grid">
+        <div class="histoire__body reveal">
+          <p>Né de la vision de <strong>Kimani Tayoro</strong>, le Mother Africa Festival s'est donné une mission : apporter sa pierre à l'édifice de la culture ivoirienne et faire de la fête un moteur de développement pour la Côte d'Ivoire.</p>
+          <p>Porté par <strong>KT7 Production</strong>, avec <strong>Ivory Jet Services</strong> et <strong>1xBet Côte d'Ivoire</strong>, il réunit chaque décembre des artistes du monde entier, des créateurs, des artisans et des milliers de festivaliers à Abidjan.</p>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><strong data-count="5">0</strong><span>Éditions</span></div>
+          <div class="stat reveal"><strong data-count="2">0</strong><span>Jours de live</span></div>
+          <div class="stat reveal"><strong data-count="15" data-suffix="+">0</strong><span>Artistes</span></div>
+          <div class="stat reveal"><strong data-count="58" data-suffix="K">0</strong><span>Communauté</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TÊTES D'AFFICHE (scroll horizontal) ===================== -->
+    <section class="hpin" id="lineup" aria-labelledby="hpin-title">
+      <div class="hpin__sticky">
+        <div class="hpin__track" id="hpin-track">
+          <div class="hpanel hpanel--intro">
+            <p class="kicker">Line-up 2026</p>
+            <h2 id="hpin-title" class="hpanel__big">Les têtes<br>d'affiche</h2>
+            <p class="hpanel__hint"><span>Continue de défiler</span> <i aria-hidden="true">→</i></p>
+          </div>
+          <!-- panneaux injectés en JS -->
+        </div>
+        <div class="hpin__progress" aria-hidden="true"><span id="hpin-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- ===================== LINE-UP AFFICHE ===================== -->
+    <section class="section poster" id="lineup-complet" aria-labelledby="poster-title">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker">Le line-up complet</p>
+          <h2 id="poster-title" class="h2 h2--xl" data-split>Ils montent sur scène</h2>
+          <p class="section__lead">Survole un nom pour voir l'artiste, clique pour en savoir plus.</p>
+        </div>
+        <div class="poster__names" id="poster-names"></div>
+        <p class="poster__more">+ d'autres surprises à venir</p>
+      </div>
+    </section>
+
+    <!-- ===================== BILLETTERIE ===================== -->
+    <section class="section billets" id="billetterie" aria-labelledby="billets-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Billetterie</p>
+          <h2 id="billets-title" class="h2 h2--xl" data-split>Prends ton pass</h2>
+          <p class="section__lead">Un pass, deux jours. Compose ton panier puis finalise le paiement sur la billetterie officielle.</p>
+        </div>
+
+        <div class="billets__layout">
+          <div class="tickets" id="tickets"></div>
+
+          <aside class="panier" aria-labelledby="panier-title">
+            <h3 id="panier-title" class="panier__title">Ton panier</h3>
+            <ul class="panier__list" id="panier-list"><li class="panier__empty">Aucun pass pour l'instant.</li></ul>
+            <div class="panier__total">
+              <span>Total</span>
+              <strong id="panier-total">0 FCFA</strong>
+            </div>
+            <a href="https://maf.tikerama.com" target="_blank" rel="noopener" class="btn btn--orange btn--block magnetic" id="panier-go">Payer sur Tikerama</a>
+            <p class="panier__note">Paiement sécurisé sur maf.tikerama.com, par Mobile Money ou carte. Tarifs dans la limite des stocks disponibles.</p>
+            <p class="soldout-line"><span class="pill pill--out">Early Bird</span> Sold out</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SALONS ===================== -->
+    <section class="section salons" id="salons" aria-labelledby="salons-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Espaces privés</p>
+          <h2 id="salons-title" class="h2 h2--xl" data-split>Réservez votre salon</h2>
+          <p class="section__lead">Vivez la 5e édition anniversaire en VIP : un salon privé pour votre groupe, des bouteilles et la meilleure vue sur la scène.</p>
+        </div>
+        <div class="salons__grid" id="salons-grid"></div>
+        <div class="salons__contact reveal">
+          <p>Réservations salons</p>
+          <a href="tel:+2250508252318" class="btn btn--creme magnetic">+225 05 08 25 23 18</a>
+          <a href="https://wa.me/2250508252318" target="_blank" rel="noopener" class="btn btn--ghost magnetic">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AFTER PARTY ===================== -->
+    <section class="drift" id="afterparty" aria-labelledby="drift-title">
+      <div class="drift__floor" aria-hidden="true"></div>
+      <div class="drift__inner container">
+        <p class="drift__kicker">Mother Africa · Official after party</p>
+        <h2 id="drift-title" class="drift__title" data-text="DRIFT">DRIFT</h2>
+        <div class="drift__grid">
+          <p class="drift__lead">Le festival se termine. La nuit, elle, ne fait que commencer.</p>
+          <ul class="drift__infos">
+            <li><span>Quand</span>29 décembre 2026 · 23h à 06h</li>
+            <li><span>Où</span>Au Muse Club, Abidjan</li>
+            <li><span>DJ set</span>Afro, hip-hop, rap, amapiano</li>
+            <li><span>Showcase</span>Triangle des Bermudes + special guest</li>
+          </ul>
+        </div>
+        <p class="drift__date" aria-hidden="true">29.12</p>
+      </div>
+    </section>
+
+    <!-- ===================== VILLAGE ===================== -->
+    <section class="section village" id="village" aria-labelledby="village-title">
+      <div class="container village__grid">
+        <div class="village__card reveal">
+          <p class="kicker">Exposants</p>
+          <h2 id="village-title" class="h2">Stands disponibles</h2>
+          <p>Le Mother Africa Festival ouvre ses portes aux exposants. Tiens ton stand au cœur du village pendant les deux jours.</p>
+          <div class="tags"><span>Artisans</span><span>Fashion</span><span>Restaurant</span></div>
+          <div class="village__contacts">
+            <a href="mailto:motherafricafestival@gmail.com">motherafricafestival@gmail.com</a>
+            <a href="tel:+2250758297910">+225 07 58 29 79 10</a>
+          </div>
+        </div>
+        <figure class="village__photo reveal">
+          <img src="assets/img/conference.jpg" alt="Conférence de presse de lancement de la 5e édition" loading="lazy">
+          <figcaption>Lancement officiel de la 5e édition, conférence de presse à Abidjan.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== SOUVENIRS ===================== -->
+    <section class="section souvenirs" id="souvenirs" aria-labelledby="souvenirs-title">
+      <div class="container souvenirs__head">
+        <div>
+          <p class="kicker">Éditions passées</p>
+          <h2 id="souvenirs-title" class="h2 h2--xl" data-split>Ce qu'on a vécu</h2>
+        </div>
+        <p class="souvenirs__hint">Glisse <i aria-hidden="true">⟷</i></p>
+      </div>
+      <div class="galerie" id="galerie" data-cursor="Glisse">
+        <figure><img src="assets/img/scene-2.jpg" alt="La scène du Mother Africa Festival de nuit, logo sur les écrans" loading="lazy" draggable="false"><figcaption>La scène · MAF 2025</figcaption></figure>
+        <figure><img src="assets/img/scene-3.jpg" alt="Effets pyrotechniques devant le public" loading="lazy" draggable="false"><figcaption>Le feu · MAF 2025</figcaption></figure>
+        <figure><img src="assets/img/scene-1.jpg" alt="Vue aérienne de la foule et de la scène" loading="lazy" draggable="false"><figcaption>La foule · MAF 2025</figcaption></figure>
+        <figure><img src="assets/img/scene-4.jpg" alt="Un artiste au micro sur scène" loading="lazy" draggable="false"><figcaption>Le live · MAF 2025</figcaption></figure>
+        <figure><img src="assets/img/scene-5.jpg" alt="Un artiste sur scène sous les lumières" loading="lazy" draggable="false"><figcaption>Les lumières · MAF 2025</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===================== INFOS ===================== -->
+    <section class="section infos" id="infos" aria-labelledby="infos-title">
+      <div class="container infos__grid">
+        <div>
+          <p class="kicker">Infos pratiques</p>
+          <h2 id="infos-title" class="h2" data-split>Tout ce qu'il faut savoir</h2>
+          <div class="faq" id="faq"></div>
+        </div>
+        <div class="infos__side">
+          <div class="map reveal">
+            <iframe title="Carte : Marcory Zone 4, Abidjan" src="https://maps.google.com/maps?q=Marcory%20Zone%204%2C%20Abidjan&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="infos__cards">
+            <div class="infocard reveal"><span>Dates</span><strong>27 &amp; 28 déc. 2026</strong></div>
+            <div class="infocard reveal"><span>Lieu</span><strong>Marcory Zone 4, Abidjan</strong></div>
+          </div>
+          <button class="btn btn--creme btn--block reveal magnetic" id="add-cal">Ajouter à mon agenda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PARTENAIRES ===================== -->
+    <section class="partenaires" aria-labelledby="partenaires-title">
+      <h2 id="partenaires-title" class="partenaires__title">Avec nos partenaires</h2>
+      <ul class="partenaires__list">
+        <li><strong>KT7</strong><span>Production</span></li>
+        <li><strong>Ivory Jet</strong><span>Services</span></li>
+        <li><strong>1xBet</strong><span>Sponsor officiel · CI</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="footer">
+    <canvas class="stripes" id="stripes-footer" aria-hidden="true"></canvas>
+    <div class="footer__inner">
+      <div class="footer__box" id="footer-box">
+        <p class="footer__big" id="footer-big">Abidjan, prêt&nbsp;?</p>
+        <p class="footer__sub">27 &amp; 28 décembre 2026 · Marcory Zone 4</p>
+      </div>
+      <div class="footer__cta" id="footer-cta">
+        <a href="#billetterie" class="btn btn--orange btn--lg magnetic">Prendre mon pass</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <img src="assets/img/logo-rond.jpg" alt="" loading="lazy">
+      <nav aria-label="Liens utiles">
+        <a href="https://www.instagram.com/motherafricafestival/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://maf.tikerama.com" target="_blank" rel="noopener">Billetterie</a>
+        <a href="mailto:motherafricafestival@gmail.com">Contact</a>
+      </nav>
+      <p>Concept de site réalisé pour le Mother Africa Festival, non officiel.</p>
+    </div>
+  </footer>
+
+  <!-- Barre mobile -->
+  <a href="#billetterie" class="mobilebar" id="mobilebar">
+    <span>27 &amp; 28 déc. · Abidjan</span>
+    <strong>Prendre mon pass</strong>
+  </a>
+
+  <!-- Fenêtre artiste -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-name">
+    <button class="modal__close" id="modal-close" aria-label="Fermer">×</button>
+    <div class="modal__media"><img id="modal-img" src="" alt=""></div>
+    <div class="modal__body">
+      <p class="kicker" id="modal-tag"></p>
+      <h3 class="modal__name" id="modal-name"></h3>
+      <p class="modal__txt" id="modal-txt"></p>
+      <p class="banner">27 &amp; 28 décembre · Marcory Zone 4</p>
+      <a href="#billetterie" class="btn btn--orange" id="modal-cta">Je veux le voir en live</a>
+    </div>
+  </dialog>
+
+  <script src="js/stripes.js"></script>
+  <script src="js/son.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
