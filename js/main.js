@@ -52,7 +52,7 @@ const FAQ = [
 ];
 
 // Affiches officielles HD disponibles (assets/affiches/<id>.jpg), montrées dans la fiche artiste
-const AFFICHES = new Set(['davido', 'niska', 'theodora', 'victony', 'emmaa', 'l2b', 'la-mano', 'triangle', 'trk', 'la-b7', 'miimii-kds', 'ntaba2london', '1t1-theomaa']);
+const AFFICHES = new Set(['davido', 'quavo', 'niska', 'theodora', 'victony', 'emmaa', 'l2b', 'la-mano', 'triangle', 'trk', 'la-b7', 'miimii-kds', 'ntaba2london', '1t1-theomaa']);
 
 // Vidéos de l'édition 2025 (assets/video/<src>.mp4 + <src>.jpg)
 const REELS = [

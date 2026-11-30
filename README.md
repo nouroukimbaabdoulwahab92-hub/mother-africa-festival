@@ -49,4 +49,4 @@ puis ouvrir http://localhost:8642.
 
 ## Crédits
 
-Visuels, logo et line-up : Mother Africa Festival (KT7 Production). Polices : Archivo Black, Bebas Neue et Outfit (Google Fonts).
+Visuels, logo et line-up : Mother Africa Festival (KT7 Production). Lettrage « Mother Africa » extrait du logo officiel. Polices : Kenia, Love Ya Like A Sister et Outfit (Google Fonts).

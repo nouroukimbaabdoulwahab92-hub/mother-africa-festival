@@ -16,8 +16,9 @@
   --creme: #f4ecd3;
   --bleu: #3f5bff;
 
-  --f-titre: "Archivo Black", "Arial Black", Impact, sans-serif;
-  --f-cond: "Bebas Neue", "Oswald", Impact, sans-serif;
+  /* Polices proches du lettrage peint à la main du logo */
+  --f-titre: "Kenia", "Arial Narrow", Impact, sans-serif;
+  --f-cond: "Love Ya Like A Sister", "Comic Sans MS", cursive;
   --f-texte: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --r: 22px;
@@ -802,3 +803,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Titre Care plus compact (colonne étroite) */
 .care .h2--xl { font-size: clamp(2.4rem, 4.8vw, 4.4rem); }
 .partenaires__list img[src*="ivory"] { filter: brightness(2) saturate(1.2); }
+
+/* ==========================================================
+   LETTRAGE DU LOGO (image extraite du logo officiel)
+   ========================================================== */
+.hero__lettrage { display: block; width: min(600px, 70vw); height: auto; margin: 6px auto 2px; clip-path: inset(0 0 100% 0); transform: translateY(24px); transition: clip-path 1.3s var(--ease-out) .15s, transform 1.3s var(--ease-out) .15s; }
+.is-entered .hero__lettrage { clip-path: inset(-5% -5% -5% -5%); transform: none; }
+.no-js .hero__lettrage { clip-path: none; transform: none; }
+.intro__lettrage { display: block; width: min(600px, 70vw); height: auto; margin: 6px auto 2px; clip-path: inset(0 0 100% 0); transition: clip-path 1.4s var(--ease-out); }
+.intro.is-title .intro__lettrage { clip-path: inset(-5% -5% -5% -5%); }
+.hero__fest, .intro__fest { font-weight: 400; }
+
+/* Petites capitales façon « FESTIVAL » du logo */
+.btn, .kicker, .hero__ed, .intro__ed, .intro__info, .intro__count, .son, .hero__hint, .hero__date strong, .banner, .pill,
+.ticket__brand, .ticket__vert, .ticket__barcode, .panier__title, .salon__cap, .salons__contact p, .drift__kicker, .drift__infos span,
+.tags span, .souvenirs__hint, .galerie figcaption, .phone__tag, .reel__sous, .poster__more, .hpanel__num, .hpanel__hint,
+.infocard span, .partenaires__title, .footer__sub, .mobilebar strong, .floatimg span, .cursor__label, .care__facts strong,
+.hero__fest, .intro__fest, .presse .kicker { text-transform: uppercase; }
+.btn { letter-spacing: .04em; }
+.kicker { letter-spacing: .12em; }
+.hero__ed span, .intro__ed span { white-space: nowrap; }
+@media (max-width: 600px) {
+  .hero__ed, .intro__ed { letter-spacing: .06em; font-size: .8rem; }
+  .hero__ed span:last-child { display: none; }
+}
