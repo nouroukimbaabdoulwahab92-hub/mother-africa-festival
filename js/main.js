@@ -47,7 +47,33 @@ const FAQ = [
   { q: 'Mon pass est-il valable les deux jours ?', r: 'Oui. Les pass Grand public et VIP debout donnent accès aux deux jours du festival.' },
   { q: 'Comment réserver un salon VIP ou VVIP ?', r: 'Appelle ou écris sur WhatsApp au +225 05 08 25 23 18. Les salons sont prévus pour 8 personnes (VIP) ou 10 personnes (VVIP). Les VVIP sont sold out.' },
   { q: 'Je veux tenir un stand, qui contacter ?', r: 'Artisans, marques de mode et restaurateurs : écrivez à motherafricafestival@gmail.com ou appelez le +225 07 58 29 79 10.' },
-  { q: 'Y a-t-il une after party ?', r: 'Oui : Drift, l\'after party officielle, le 29 décembre 2026 de 23h à 06h au Muse Club, Abidjan. DJ set et showcase de Triangle des Bermudes avec un invité spécial.' }
+  { q: 'Y a-t-il une after party ?', r: 'Oui : Drift, l\'after party officielle, le 29 décembre 2026 de 23h à 06h au Muse Club, Abidjan. DJ set et showcase de Triangle des Bermudes avec un invité spécial.' },
+  { q: 'Qu\'est-ce que Mother Africa Care ?', r: 'C\'est l\'engagement solidaire du festival. En octobre, l\'équipe a remis un kit scolaire Mother Africa à chaque pensionnaire de l\'Orphelinat National de Filles de Grand-Bassam. Suivez les actions sur Instagram : @motherafrica.care.' }
+];
+
+// Affiches officielles HD disponibles (assets/affiches/<id>.jpg), montrées dans la fiche artiste
+const AFFICHES = new Set(['davido', 'niska', 'theodora', 'victony', 'emmaa', 'l2b', 'la-mano', 'triangle', 'trk', 'la-b7', 'miimii-kds', 'ntaba2london', '1t1-theomaa']);
+
+// Vidéos de l'édition 2025 (assets/video/<src>.mp4 + <src>.jpg)
+const REELS = [
+  { src: 'highlights', titre: 'Le best-of', sous: 'MAF 2025 · 1 min' },
+  { src: 'reel-1', titre: 'Asake', sous: 'What a performance' },
+  { src: 'reel-3', titre: 'Feu sur scène', sous: 'Flammes & étincelles' },
+  { src: 'reel-2', titre: 'Le show', sous: 'Live · MAF 2025' },
+  { src: 'reel-6', titre: 'La foule', sous: 'Abidjan répond' },
+  { src: 'reel-4', titre: 'Les looks', sous: 'Live · MAF 2025' },
+  { src: 'reel-5', titre: 'Les coulisses', sous: 'Backstage & DJ set' }
+];
+
+// Photos de la conférence de presse (assets/presse/conference-<n>.jpg)
+const PRESSE = [
+  'Les organisateurs et partenaires devant le mur 1xBet et KT7',
+  'Une intervenante au micro pendant la conférence',
+  'Un intervenant à la table de presse',
+  'Remise d\'un certificat sur scène',
+  'Deux statues aux couleurs du festival et la pancarte 5e édition anniversary',
+  'La salle de la conférence de presse',
+  'Un intervenant debout au micro dans la salle'
 ];
 
 /* ---------- Utilitaires ---------- */
@@ -473,8 +499,10 @@ const modal = $('#modal');
 function ouvrirArtiste(id) {
   const a = parId(id);
   if (!a) return;
-  $('#modal-img').src = 'assets/artistes/' + a.img;
-  $('#modal-img').alt = a.nom;
+  const affiche = AFFICHES.has(a.id);
+  $('#modal-img').src = affiche ? `assets/affiches/${a.id}.jpg` : 'assets/artistes/' + a.img;
+  $('#modal-img').alt = affiche ? `Affiche officielle : ${a.nom} au Mother Africa Festival 2026` : a.nom;
+  modal.classList.toggle('is-affiche', affiche);
   $('#modal-name').textContent = a.nom;
   $('#modal-tag').textContent = a.star ? 'Tête d\'affiche · Line-up 2026' : 'Line-up 2026';
   $('#modal-txt').textContent = a.txt;
@@ -488,9 +516,89 @@ $('#modal-close').addEventListener('click', fermerModal);
 $('#modal-cta').addEventListener('click', fermerModal);
 modal.addEventListener('click', e => { if (e.target === modal) fermerModal(); });
 document.addEventListener('click', e => {
+  if (e.target.closest('.is-dragged')) return; // un glisser n'est pas un clic
   const t = e.target.closest('[data-open]');
-  if (t) ouvrirArtiste(t.dataset.open);
+  if (t) { ouvrirArtiste(t.dataset.open); return; }
+  const v = e.target.closest('[data-video]');
+  if (v) { ouvrirMedia({ video: v.dataset.video }); return; }
+  const im = e.target.closest('[data-image]');
+  if (im) ouvrirMedia({ image: im.dataset.image, alt: ($('img', im) || {}).alt || '' });
 });
+
+/* ==========================================================
+   VISIONNEUSE (vidéos avec le son, photos en grand)
+   ========================================================== */
+const lightbox = $('#lightbox'), lbVideo = $('#lb-video'), lbImg = $('#lb-img');
+let sonAvantVideo = false;
+function ouvrirMedia({ video, image, alt }) {
+  lightbox.classList.toggle('is-video', !!video);
+  lightbox.classList.toggle('is-image', !video);
+  if (video) {
+    // le groove se coupe pendant la vidéo, puis revient à la fermeture
+    sonAvantVideo = !!(window.MAFSon && MAFSon.playing);
+    if (sonAvantVideo) activerSon(false);
+    lbVideo.poster = `assets/video/${video}.jpg`;
+    lbVideo.src = `assets/video/${video}.mp4`;
+    lbVideo.muted = false;
+  } else {
+    lbImg.src = image;
+    lbImg.alt = alt;
+  }
+  if (curseurActif) html.classList.remove('has-cursor');
+  if (typeof lightbox.showModal === 'function') lightbox.showModal(); else lightbox.setAttribute('open', '');
+  if (video) lbVideo.play().catch(() => {});
+}
+const fermerMedia = () => { if (lightbox.close) lightbox.close(); else lightbox.removeAttribute('open'); };
+lightbox.addEventListener('close', () => {
+  lbVideo.pause();
+  lbVideo.removeAttribute('src');
+  lbVideo.load();
+  if (sonAvantVideo) { activerSon(true); sonAvantVideo = false; }
+  if (curseurActif) html.classList.add('has-cursor');
+});
+$('#lightbox-close').addEventListener('click', fermerMedia);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) fermerMedia(); });
+
+/* ==========================================================
+   VIDÉOS 2025 : film officiel + reels
+   ========================================================== */
+(() => {
+  const zone = $('#reels');
+  zone.innerHTML = REELS.map((r, i) => `
+    <button class="reel${i === 0 ? ' reel--une' : ''}" data-video="${r.src}" data-cursor="Play" aria-label="Lire la vidéo : ${esc(r.titre)}">
+      <img src="assets/video/${r.src}.jpg" alt="" loading="lazy">
+      <video src="assets/video/${r.src}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <span class="reel__icone" aria-hidden="true">▶</span>
+      <span class="reel__info"><span class="reel__titre">${esc(r.titre)}</span><span class="reel__sous">${esc(r.sous)}</span></span>
+    </button>`).join('');
+
+  const jouer = (el, on) => {
+    const v = $('video', el);
+    if (!v || reduit) return;
+    if (on) { v.play().then(() => el.classList.add('is-playing')).catch(() => {}); }
+    else { v.pause(); el.classList.remove('is-playing'); }
+  };
+  const apercus = [...$$('.reel', zone), $('.phone')];
+  if (fin) {
+    apercus.forEach(el => {
+      el.addEventListener('mouseenter', () => jouer(el, true));
+      el.addEventListener('mouseleave', () => { if (!el.classList.contains('phone')) jouer(el, false); });
+    });
+  }
+  // aperçu muet du film quand il est à l'écran, et des reels au centre sur mobile
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    const el = en.target;
+    if (el.classList.contains('phone') || !fin) jouer(el, en.intersectionRatio > .6);
+    else if (!en.isIntersecting) jouer(el, false);
+  }), { threshold: [0, .6] });
+  apercus.forEach(el => io.observe(el));
+})();
+
+/* ==========================================================
+   PRESSE
+   ========================================================== */
+$('#presse-strip').innerHTML = PRESSE.map((alt, i) =>
+  `<figure data-image="assets/presse/conference-${i + 1}.jpg"><img src="assets/presse/conference-${i + 1}.jpg" alt="${esc(alt)}" loading="lazy" draggable="false"></figure>`).join('');
 
 /* ==========================================================
    CONFETTIS
@@ -638,26 +746,34 @@ $('#add-cal').addEventListener('click', () => {
   addEventListener('resize', parallaxe);
   parallaxe();
 
-  let bas = false, sx = 0, sl = 0, v = 0, dernierX = 0;
+})();
+
+/* Glisser à la souris (avec inertie) sur toutes les bandes horizontales */
+$$('.galerie, .reels, .presse__strip').forEach(g => {
+  let bas = false, sx = 0, sl = 0, v = 0, dernierX = 0, bouge = false;
   g.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse') return;
-    bas = true; sx = dernierX = e.clientX; sl = g.scrollLeft; v = 0;
-    g.setPointerCapture(e.pointerId);
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    bas = true; bouge = false; sx = dernierX = e.clientX; sl = g.scrollLeft; v = 0;
   });
   g.addEventListener('pointermove', e => {
     if (!bas) return;
-    g.scrollLeft = sl - (e.clientX - sx);
+    const dx = e.clientX - sx;
+    if (!bouge && Math.abs(dx) > 6) { bouge = true; g.classList.add('is-dragged'); g.setPointerCapture(e.pointerId); }
+    if (!bouge) return;
+    g.scrollLeft = sl - dx;
     v = e.clientX - dernierX; dernierX = e.clientX;
   });
   const lacher = () => {
     if (!bas) return;
     bas = false;
+    setTimeout(() => g.classList.remove('is-dragged'), 0);
+    if (!bouge) return;
     const glisse = () => { if (Math.abs(v) < .4) return; g.scrollLeft -= v; v *= .94; requestAnimationFrame(glisse); };
     requestAnimationFrame(glisse);
   };
   g.addEventListener('pointerup', lacher);
   g.addEventListener('pointercancel', lacher);
-})();
+});
 
 /* ==========================================================
    FOOTER : lettres qui réagissent à la souris

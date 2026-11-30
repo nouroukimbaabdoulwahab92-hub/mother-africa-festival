@@ -8,13 +8,14 @@
   <meta name="theme-color" content="#0b3d24">
   <meta property="og:title" content="Mother Africa Festival 2026 · 5e édition anniversaire">
   <meta property="og:description" content="27 & 28 décembre 2026 · Marcory Zone 4, Abidjan. Billetterie ouverte.">
-  <meta property="og:image" content="assets/img/logo-rond.jpg">
+  <meta property="og:image" content="https://nouroukimbaabdoulwahab92-hub.github.io/mother-africa-festival/assets/img/visuel-2026.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/logo-rond.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
     try { if (sessionStorage.getItem('maf-entre')) document.documentElement.classList.add('deja-entre'); } catch (e) {}
@@ -29,7 +30,7 @@
     "eventStatus": "https://schema.org/EventScheduled",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     "location": { "@type": "Place", "name": "Marcory Zone 4", "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" } },
-    "image": "assets/img/logo-rond.jpg",
+    "image": "https://nouroukimbaabdoulwahab92-hub.github.io/mother-africa-festival/assets/img/visuel-2026.jpg",
     "organizer": { "@type": "Organization", "name": "KT7 Production" },
     "offers": { "@type": "Offer", "url": "https://maf.tikerama.com", "priceCurrency": "XOF", "price": "40000", "availability": "https://schema.org/InStock" },
     "performer": [
@@ -91,7 +92,8 @@
       <a href="#billetterie">Billetterie</a>
       <a href="#salons">Salons VIP</a>
       <a href="#afterparty">After party</a>
-      <a href="#village">Village</a>
+      <a href="#videos">Vidéos</a>
+      <a href="#care">Care</a>
       <a href="#infos">Infos</a>
     </nav>
     <button class="son" id="son-toggle" aria-pressed="false" aria-label="Activer le son" data-cursor="Son">
@@ -156,6 +158,10 @@
 
     <section class="histoire" aria-label="Le festival en chiffres">
       <div class="container histoire__grid">
+        <figure class="histoire__visuel reveal">
+          <img src="assets/img/visuel-2026.jpg" alt="Visuel officiel : Mother Africa Festival 2026, 5e édition anniversaire, 27 et 28 décembre, Marcory Zone 4 à Abidjan" loading="lazy">
+        </figure>
+        <div class="histoire__side">
         <div class="histoire__body reveal">
           <p>Né de la vision de <strong>Kimani Tayoro</strong>, le Mother Africa Festival s'est donné une mission : apporter sa pierre à l'édifice de la culture ivoirienne et faire de la fête un moteur de développement pour la Côte d'Ivoire.</p>
           <p>Porté par <strong>KT7 Production</strong>, avec <strong>Ivory Jet Services</strong> et <strong>1xBet Côte d'Ivoire</strong>, il réunit chaque décembre des artistes du monde entier, des créateurs, des artisans et des milliers de festivaliers à Abidjan.</p>
@@ -165,6 +171,7 @@
           <div class="stat reveal"><strong data-count="2">0</strong><span>Jours de live</span></div>
           <div class="stat reveal"><strong data-count="15" data-suffix="+">0</strong><span>Artistes</span></div>
           <div class="stat reveal"><strong data-count="58" data-suffix="K">0</strong><span>Communauté</span></div>
+        </div>
         </div>
       </div>
     </section>
@@ -260,7 +267,78 @@
       </div>
     </section>
 
-    <!-- ===================== VILLAGE ===================== -->
+    <!-- ===================== VIDÉOS 2025 ===================== -->
+    <section class="section revivez" id="videos" aria-labelledby="revivez-title">
+      <div class="container revivez__grid">
+        <div class="revivez__text">
+          <p class="kicker">MAF 2025 · 4e édition</p>
+          <h2 id="revivez-title" class="h2 h2--xl" data-split>Revivez l'édition 2025</h2>
+          <p class="section__lead">Asake, Gims, Didi B, Keblack, Himra, Lamano et bien d'autres. Deux nuits de live, une foule en feu et le match Côte d'Ivoire vs Cameroun sur écran géant. Lance le film et monte le son.</p>
+          <div class="revivez__ctas">
+            <button class="btn btn--orange btn--lg magnetic" data-video="promo"><span aria-hidden="true">▶</span> Voir le film officiel</button>
+            <button class="btn btn--ghost btn--lg magnetic" data-video="highlights">Le best-of 2025</button>
+          </div>
+        </div>
+        <button class="phone" data-video="promo" data-cursor="Play" aria-label="Lire le film officiel du Mother Africa Festival">
+          <video src="assets/video/promo.mp4" poster="assets/video/promo.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="phone__play" aria-hidden="true">▶</span>
+          <span class="phone__tag">Film officiel</span>
+        </button>
+      </div>
+      <div class="reels" id="reels" aria-label="Vidéos de l'édition 2025"></div>
+    </section>
+
+    <!-- ===================== SOUVENIRS ===================== -->
+    <section class="section souvenirs" id="souvenirs" aria-labelledby="souvenirs-title">
+      <div class="container souvenirs__head">
+        <div>
+          <p class="kicker">En images</p>
+          <h2 id="souvenirs-title" class="h2 h2--xl" data-split>Ce qu'on a vécu</h2>
+        </div>
+        <p class="souvenirs__hint">Glisse <i aria-hidden="true">⟷</i></p>
+      </div>
+      <div class="galerie" id="galerie" data-cursor="Glisse">
+        <figure class="galerie__poster" data-image="assets/galerie/lineup-2025.jpg"><img src="assets/galerie/lineup-2025.jpg" alt="Affiche du line-up 2025 : Asake, Didi B, Keblack, Gims, Himra, Lamano et d'autres" loading="lazy" draggable="false"><figcaption>Line-up · MAF 2025</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-1.jpg"><img src="assets/galerie/maf2025-1.jpg" alt="La grande scène illuminée devant une foule immense" loading="lazy" draggable="false"><figcaption>La grande scène</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-2.jpg"><img src="assets/galerie/maf2025-2.jpg" alt="Un artiste face à la foule qui brandit ses téléphones" loading="lazy" draggable="false"><figcaption>Face à la foule</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-3.jpg"><img src="assets/galerie/maf2025-3.jpg" alt="Un supporter des Éléphants avec drapeau et vuvuzela" loading="lazy" draggable="false"><figcaption>Allez les Éléphants</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-4.jpg"><img src="assets/galerie/maf2025-4.jpg" alt="Un artiste au micro sous les néons" loading="lazy" draggable="false"><figcaption>Sous les néons</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-5.jpg"><img src="assets/galerie/maf2025-5.jpg" alt="Des festivaliers en maillots orange qui dansent" loading="lazy" draggable="false"><figcaption>La fête</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-6.jpg"><img src="assets/galerie/maf2025-6.jpg" alt="Des festivalières assises devant l'écran géant" loading="lazy" draggable="false"><figcaption>Le match sur écran géant</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-7.jpg"><img src="assets/galerie/maf2025-7.jpg" alt="Des danseurs au corps peint sur scène" loading="lazy" draggable="false"><figcaption>La culture</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-8.jpg"><img src="assets/galerie/maf2025-8.jpg" alt="Un supporter de dos avec le maillot Drogba 11" loading="lazy" draggable="false"><figcaption>Drogba 11</figcaption></figure>
+        <figure data-image="assets/galerie/maf2025-9.jpg"><img src="assets/galerie/maf2025-9.jpg" alt="Gros plan sur un maillot des Éléphants de Côte d'Ivoire" loading="lazy" draggable="false"><figcaption>Fierté ivoirienne</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===================== MOTHER AFRICA CARE ===================== -->
+    <section class="section care" id="care" aria-labelledby="care-title">
+      <div class="container care__grid">
+        <div class="care__text">
+          <p class="kicker">Mother Africa Care</p>
+          <h2 id="care-title" class="h2 h2--xl" data-split>Le festival qui donne en retour</h2>
+          <p class="care__lead">Mother Africa Care, c'est l'engagement solidaire du festival. Le 8 octobre, l'équipe avait rendez-vous avec les pensionnaires de l'Orphelinat National de Filles de Grand-Bassam.</p>
+          <p>Chaque pensionnaire est repartie avec son kit scolaire Mother Africa, pour aborder l'année avec tout ce qu'il faut pour réussir. Parce que l'école est une énorme chance, et que chaque petite fille mérite de la saisir.</p>
+          <ul class="care__facts">
+            <li><strong>8 oct.</strong><span>Journée de solidarité</span></li>
+            <li><strong>Grand-Bassam</strong><span>Orphelinat National de Filles</span></li>
+            <li><strong>1 kit</strong><span>scolaire par pensionnaire</span></li>
+          </ul>
+          <div class="care__ctas">
+            <button class="btn btn--vert magnetic" data-video="care"><span aria-hidden="true">▶</span> Voir la vidéo</button>
+            <a class="btn btn--line magnetic" href="https://www.instagram.com/motherafrica.care/" target="_blank" rel="noopener">@motherafrica.care</a>
+          </div>
+        </div>
+        <div class="care__mosaic">
+          <figure class="care__big reveal" data-image="assets/care/care-1.jpg"><img src="assets/care/care-1.jpg" alt="Les pensionnaires de l'orphelinat posent avec leurs nouveaux sacs à dos Mother Africa" loading="lazy"></figure>
+          <figure class="reveal" data-image="assets/care/care-4.jpg"><img src="assets/care/care-4.jpg" alt="Une jeune pensionnaire prend la parole au micro" loading="lazy"></figure>
+          <figure class="reveal" data-image="assets/care/care-3.jpg"><img src="assets/care/care-3.jpg" alt="Les pensionnaires réunies sous une tente pour la cérémonie" loading="lazy"></figure>
+          <figure class="reveal" data-image="assets/care/care-2.jpg"><img src="assets/care/care-2.jpg" alt="Des élèves en uniforme dans la cour de l'orphelinat" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VILLAGE + PRESSE ===================== -->
     <section class="section village" id="village" aria-labelledby="village-title">
       <div class="container village__grid">
         <div class="village__card reveal">
@@ -273,29 +351,19 @@
             <a href="tel:+2250758297910">+225 07 58 29 79 10</a>
           </div>
         </div>
-        <figure class="village__photo reveal">
-          <img src="assets/img/conference.jpg" alt="Conférence de presse de lancement de la 5e édition" loading="lazy">
-          <figcaption>Lancement officiel de la 5e édition, conférence de presse à Abidjan.</figcaption>
+        <figure class="village__photo reveal" data-image="assets/img/stands.jpg">
+          <img src="assets/img/stands.jpg" alt="Affiche Stands disponibles : artisans, fashion, restaurant" loading="lazy">
         </figure>
       </div>
-    </section>
 
-    <!-- ===================== SOUVENIRS ===================== -->
-    <section class="section souvenirs" id="souvenirs" aria-labelledby="souvenirs-title">
-      <div class="container souvenirs__head">
-        <div>
-          <p class="kicker">Éditions passées</p>
-          <h2 id="souvenirs-title" class="h2 h2--xl" data-split>Ce qu'on a vécu</h2>
+      <div class="container presse">
+        <div class="presse__head">
+          <p class="kicker">Presse</p>
+          <h3 class="presse__title">Conférence de presse de lancement</h3>
+          <p>Retour en images sur la conférence de presse de cette édition anniversaire, à J-31 du début de la 5e édition.</p>
         </div>
-        <p class="souvenirs__hint">Glisse <i aria-hidden="true">⟷</i></p>
       </div>
-      <div class="galerie" id="galerie" data-cursor="Glisse">
-        <figure><img src="assets/img/scene-2.jpg" alt="La scène du Mother Africa Festival de nuit, logo sur les écrans" loading="lazy" draggable="false"><figcaption>La scène · MAF 2025</figcaption></figure>
-        <figure><img src="assets/img/scene-3.jpg" alt="Effets pyrotechniques devant le public" loading="lazy" draggable="false"><figcaption>Le feu · MAF 2025</figcaption></figure>
-        <figure><img src="assets/img/scene-1.jpg" alt="Vue aérienne de la foule et de la scène" loading="lazy" draggable="false"><figcaption>La foule · MAF 2025</figcaption></figure>
-        <figure><img src="assets/img/scene-4.jpg" alt="Un artiste au micro sur scène" loading="lazy" draggable="false"><figcaption>Le live · MAF 2025</figcaption></figure>
-        <figure><img src="assets/img/scene-5.jpg" alt="Un artiste sur scène sous les lumières" loading="lazy" draggable="false"><figcaption>Les lumières · MAF 2025</figcaption></figure>
-      </div>
+      <div class="presse__strip" id="presse-strip"></div>
     </section>
 
     <!-- ===================== INFOS ===================== -->
@@ -323,9 +391,9 @@
     <section class="partenaires" aria-labelledby="partenaires-title">
       <h2 id="partenaires-title" class="partenaires__title">Avec nos partenaires</h2>
       <ul class="partenaires__list">
-        <li><strong>KT7</strong><span>Production</span></li>
-        <li><strong>Ivory Jet</strong><span>Services</span></li>
-        <li><strong>1xBet</strong><span>Sponsor officiel · CI</span></li>
+        <li><img src="assets/partenaires/kt7.jpg" alt="KT7 Production" loading="lazy"><span>Organisateur</span></li>
+        <li><img src="assets/partenaires/1xbet.jpg" alt="1xBet Côte d'Ivoire" loading="lazy"><span>Sponsor officiel</span></li>
+        <li><img src="assets/partenaires/ivory-jet.jpg" alt="Ivory Jet Services" loading="lazy"><span>Partenaire</span></li>
       </ul>
     </section>
 
@@ -373,8 +441,15 @@
     </div>
   </dialog>
 
-  <script src="js/stripes.js"></script>
-  <script src="js/son.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Visionneuse vidéo / photo -->
+  <dialog class="lightbox" id="lightbox" aria-label="Visionneuse">
+    <button class="modal__close lightbox__close" id="lightbox-close" aria-label="Fermer">×</button>
+    <video id="lb-video" controls playsinline preload="none"></video>
+    <img id="lb-img" src="" alt="">
+  </dialog>
+
+  <script src="js/stripes.js?v=3"></script>
+  <script src="js/son.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

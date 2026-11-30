@@ -14,7 +14,12 @@ Concept de site web pour la 5e édition du **Mother Africa Festival**, les 27 et
 - **Têtes d'affiche** en défilement horizontal épinglé (carrousel sur mobile).
 - **Line-up façon affiche** : la photo de l'artiste suit le curseur au survol, une fiche s'ouvre au clic.
 - **Billetterie** : tickets inclinables avec reflet holographique, panier avec total, confettis, paiement sur la billetterie officielle Tikerama.
-- **Salons VIP**, **after party Drift**, **village exposants**, **galerie** des éditions passées, **FAQ**, carte et ajout à l'agenda (.ics).
+- **Fiches artistes** avec l'affiche officielle HD de chaque tête du line-up 2026.
+- **Revivez 2025** : le film officiel dans un téléphone, et des reels verticaux qui se lancent au survol puis s'ouvrent en grand avec le son.
+- **Galerie HD** de l'édition 2025 et affiche du line-up 2025 (Asake, Didi B, Keblack, Gims, Himra, Lamano...).
+- **Mother Africa Care** : l'action solidaire du festival à l'Orphelinat National de Filles de Grand-Bassam (vidéo + photos).
+- **Conférence de presse** de lancement, **logos officiels** des partenaires.
+- **Salons VIP**, **after party Drift**, **village exposants**, **FAQ**, carte et ajout à l'agenda (.ics).
 - Responsive, accessible au clavier et respectueux du réglage « réduire les animations ».
 
 ## Technique
@@ -27,7 +32,7 @@ css/style.css     le design
 js/stripes.js     les vagues WebGL (repli Canvas 2D)
 js/son.js         le groove Web Audio
 js/main.js        les interactions + les données du festival
-assets/           logo, portraits des artistes, photos
+assets/           portraits, affiches, galerie, presse, care, logos, vidéos
 ```
 
 Le contenu modifiable (artistes, pass et tarifs, salons, FAQ) se trouve en haut de `js/main.js`.
