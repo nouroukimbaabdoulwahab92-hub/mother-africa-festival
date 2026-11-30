@@ -20,7 +20,7 @@ const ARTISTES = [
   { id: 'l2b', nom: 'L2B', img: 'l2b.jpg', tier: 3, txt: 'Ils sont nés pour briller et ont une Fast Life. Ils reviennent pour tout casser.' },
   { id: 'la-mano', nom: 'La Mano 1.9', img: 'la-mano.jpg', tier: 3, txt: 'Back to back ! La Mano 1.9 revient sur la scène du Mother Africa Festival.' },
   { id: 'triangle', nom: 'Triangle des Bermudes', img: 'triangle.jpg', tier: 3, txt: 'Préparez vos lunettes. Après une année historique, ils sont de retour.' },
-  { id: 'heaven-sam', nom: 'Heaven Sam', img: 'heaven-sam.jpg', tier: 3, txt: 'Heaven Sam rejoint le line-up du Mother Africa Festival 2026.' },
+  { id: 'heaven-sam', nom: 'Heaven Sam', img: 'heaven-sam.jpg', tier: 3, txt: 'Mr. Afro Disco à Abidjan. Afrobeats, amapiano, percussions live : DJ Heaven Sam est prêt à faire monter la température au Mother Africa Festival 2026.' },
   { id: 'trk', nom: 'TRK', img: 'trk.jpg', tier: 4, txt: 'Le Golden Boy est de retour. N°1 en Côte d\'Ivoire avec « Jumanji ».' },
   { id: 'dopelym', nom: 'Dopelym', img: 'dopelym.jpg', tier: 4, txt: 'Il revient ! Après avoir fait briller Babi en 2024 et 2025, Dopelym et la Dope Family remettent ça.' },
   { id: 'la-b7', nom: 'La B7', img: 'la-b7.jpg', tier: 4, txt: 'La relève du rap ivoirien. Un jeune rappeur prêt à tout renverser.' },
