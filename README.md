@@ -13,9 +13,9 @@ Concept de site web pour la 5e édition du **Mother Africa Festival**, les 27 et
 - **Intro** avec choix « entrer avec ou sans le son ».
 - **Têtes d'affiche** en défilement horizontal épinglé (carrousel sur mobile).
 - **Line-up façon affiche** : la photo de l'artiste suit le curseur au survol, une fiche s'ouvre au clic.
-- **Billetterie** : tickets inclinables avec reflet holographique, panier avec total, confettis, paiement sur la billetterie officielle Tikerama.
+- **Billetterie** : tickets inclinables avec reflet holographique, un bouton « Acheter » par pass vers la billetterie officielle Tikerama, promo affichée jusqu'à sa date de fin.
 - **Fiches artistes** avec l'affiche officielle HD de chaque tête du line-up 2026.
-- **Revivez 2025** : le film officiel dans un téléphone, et des reels verticaux qui se lancent au survol puis s'ouvrent en grand avec le son.
+- **Vidéos 2025** : le film officiel dans un téléphone, et des reels verticaux qui se lancent au survol puis s'ouvrent en grand avec le son.
 - **Galerie HD** de l'édition 2025 et affiche du line-up 2025 (Asake, Didi B, Keblack, Gims, Himra, Lamano...).
 - **Mother Africa Care** : l'action solidaire du festival à l'Orphelinat National de Filles de Grand-Bassam (vidéo + photos).
 - **Conférence de presse** de lancement, **logos officiels** des partenaires.

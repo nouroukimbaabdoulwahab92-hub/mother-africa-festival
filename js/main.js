@@ -5,13 +5,14 @@
    ========================================================== */
 'use strict';
 
-const FESTIVAL_DEBUT = new Date('2026-12-27T00:00:00Z'); // Abidjan = UTC+0
-const BILLETTERIE_URL = 'https://maf.tikerama.com';
+const FESTIVAL_DEBUT = new Date('2026-12-27T12:00:00Z'); // dimanche 27 déc. 12h, Abidjan = UTC+0
+// Page billets officielle du festival sur Tikerama (section des pass)
+const BILLETTERIE_URL = 'https://tikerama.com/fr/evenements/mother-africa-festival-2026#ticket-section';
 
 /* ---------- Données ---------- */
 // tier : 1 = plus gros nom sur l'affiche ... 4 = plus petit
 const ARTISTES = [
-  { id: 'davido', nom: 'Davido', img: 'davido.jpg', tier: 1, star: true, txt: 'From Lagos to Abidjan. L\'OBO pose ses valises au Mother Africa Festival pour fêter la 5e édition avec vous.' },
+  { id: 'davido', nom: 'Davido', img: 'davido.jpg', tier: 1, star: true, txt: 'From Lagos to Abidjan. L\'OBO pose ses valises au Mother Africa Festival pour fêter la 5e édition avec Abidjan.' },
   { id: 'quavo', nom: 'Quavo', img: 'quavo.jpg', tier: 1, star: true, txt: '« Bad and Boujee », « Walk It Talk It », « Stir Fry »... La légende des Migos débarque à Abidjan.' },
   { id: 'niska', nom: 'Niska', img: 'niska.jpg', tier: 2, star: true, txt: 'Charo est dans la place. « Réseaux », « Salé », « Adriano »... Mr Sal arrive à Abidjan.' },
   { id: 'theodora', nom: 'Theodora', img: 'theodora.jpg', tier: 2, star: true, txt: 'Miss Kitoko à Abidjan. 4 Victoires de la Musique en 2026, dont l\'Album de l\'année avec MEGA BBL.' },
@@ -19,7 +20,7 @@ const ARTISTES = [
   { id: 'emmaa', nom: 'Emma\'a', img: 'emmaa.jpg', tier: 3, txt: 'La reine du gouminn revient. Sacrée meilleure artiste féminine d\'Afrique.' },
   { id: 'l2b', nom: 'L2B', img: 'l2b.jpg', tier: 3, txt: 'Ils sont nés pour briller et ont une Fast Life. Ils reviennent pour tout casser.' },
   { id: 'la-mano', nom: 'La Mano 1.9', img: 'la-mano.jpg', tier: 3, txt: 'Back to back ! La Mano 1.9 revient sur la scène du Mother Africa Festival.' },
-  { id: 'triangle', nom: 'Triangle des Bermudes', img: 'triangle.jpg', tier: 3, txt: 'Préparez vos lunettes. Après une année historique, ils sont de retour.' },
+  { id: 'triangle', nom: 'Triangle des Bermudes', img: 'triangle.jpg', tier: 3, txt: 'Prépare tes lunettes. Après une année historique, ils sont de retour.' },
   { id: 'heaven-sam', nom: 'Heaven Sam', img: 'heaven-sam.jpg', tier: 3, txt: 'Mr. Afro Disco à Abidjan. Afrobeats, amapiano, percussions live : DJ Heaven Sam est prêt à faire monter la température au Mother Africa Festival 2026.' },
   { id: 'trk', nom: 'TRK', img: 'trk.jpg', tier: 4, txt: 'Le Golden Boy est de retour. N°1 en Côte d\'Ivoire avec « Jumanji ».' },
   { id: 'dopelym', nom: 'Dopelym', img: 'dopelym.jpg', tier: 4, txt: 'Il revient ! Après avoir fait briller Babi en 2024 et 2025, Dopelym et la Dope Family remettent ça.' },
@@ -29,10 +30,10 @@ const ARTISTES = [
   { id: '1t1-theomaa', nom: '1T1 & Theomaa', img: '1t1-theomaa.jpg', tier: 4, txt: '1T1 et Theomaa rejoignent la line-up du Mother Africa Festival 2026.' }
 ];
 
-// Pour une promo : ajouter  ancien: <prix barré>, badge: '-50 %'  à un pass.
+// Prix normal + promo éventuelle : la promo s'affiche jusqu'à sa date de fin, puis le prix normal revient tout seul.
 const PASSES = [
-  { id: 'grand-public', nom: 'Grand public', sub: 'Pass 2 jours', prix: 40000, perks: ['Accès aux 2 jours', 'Village & food court', 'Tous les concerts'] },
-  { id: 'vip-debout', nom: 'VIP debout', sub: 'Pass 2 jours', prix: 200000, vip: true, perks: ['Accès aux 2 jours', 'Zone VIP près de la scène', 'Entrée dédiée'] }
+  { id: 'grand-public', nom: 'Grand public', sub: 'Pass 2 jours', prix: 40000, promo: { prix: 10000, badge: '-75 %', fin: '2026-12-04T00:00:00Z', texte: 'Promo jusqu\'au 4 déc. 00h' }, perks: ['Accès aux 2 jours', 'Village & food court', 'Tous les concerts'] },
+  { id: 'vip-debout', nom: 'VIP debout', sub: 'Pass 2 jours', prix: 200000, vip: true, promo: { prix: 100000, badge: '-50 %', fin: '2026-12-04T00:00:00Z', texte: 'Promo jusqu\'au 4 déc. 00h' }, perks: ['Accès aux 2 jours', 'Zone VIP près de la scène', 'Entrée dédiée'] }
 ];
 
 const SALONS = [
@@ -43,13 +44,13 @@ const SALONS = [
 ];
 
 const FAQ = [
-  { q: 'Où et quand se déroule le festival ?', r: 'Le Mother Africa Festival 2026 a lieu le samedi 27 et le dimanche 28 décembre 2026 à Marcory Zone 4, Abidjan, Côte d\'Ivoire.' },
-  { q: 'Comment acheter mon pass ?', r: 'Les pass sont en vente sur la billetterie officielle maf.tikerama.com. Le paiement se fait par Mobile Money ou par carte et ton billet électronique arrive directement sur ton téléphone.' },
+  { q: 'Où et quand se déroule le festival ?', r: 'Le Mother Africa Festival 2026 a lieu le dimanche 27 et le lundi 28 décembre 2026 à Marcory Zone 4, Abidjan, Côte d\'Ivoire. Début le dimanche à 12h.' },
+  { q: 'Comment acheter mon pass ?', r: 'Clique sur « Acheter » sous ton pass : tu arrives sur la page billets officielle du festival sur Tikerama. Choisis le même pass et la quantité, puis paie par Mobile Money ou par carte. Ton billet électronique arrive directement sur ton téléphone.' },
   { q: 'Mon pass est-il valable les deux jours ?', r: 'Oui. Les pass Grand public et VIP debout donnent accès aux deux jours du festival.' },
   { q: 'Comment réserver un salon VIP ou VVIP ?', r: 'Appelle ou écris sur WhatsApp au +225 05 08 25 23 18. Les salons sont prévus pour 8 personnes (VIP) ou 10 personnes (VVIP). Les VVIP sont sold out.' },
-  { q: 'Je veux tenir un stand, qui contacter ?', r: 'Artisans, marques de mode et restaurateurs : écrivez à motherafricafestival@gmail.com ou appelez le +225 07 58 29 79 10.' },
+  { q: 'Je veux tenir un stand, qui contacter ?', r: 'Artisan, marque de mode ou restaurateur : écris à motherafricafestival@gmail.com ou appelle le +225 07 58 29 79 10.' },
   { q: 'Y a-t-il une after party ?', r: 'Oui : Drift, l\'after party officielle, le 29 décembre 2026 de 23h à 06h au Muse Club, Abidjan. DJ set et showcase de Triangle des Bermudes avec un invité spécial.' },
-  { q: 'Qu\'est-ce que Mother Africa Care ?', r: 'C\'est l\'engagement solidaire du festival. En octobre, l\'équipe a remis un kit scolaire Mother Africa à chaque pensionnaire de l\'Orphelinat National de Filles de Grand-Bassam. Suivez les actions sur Instagram : @motherafrica.care.' }
+  { q: 'Qu\'est-ce que Mother Africa Care ?', r: 'C\'est l\'engagement solidaire du festival. Le 8 octobre 2026, l\'équipe a remis un kit scolaire Mother Africa à chaque pensionnaire de l\'Orphelinat National de Filles de Grand-Bassam. Suis les actions sur Instagram : @motherafrica.care.' }
 ];
 
 // Affiches officielles HD disponibles (assets/affiches/<id>.jpg), montrées dans la fiche artiste
@@ -117,7 +118,9 @@ function activerSon(on) {
   else MAFSon.stop();
   html.classList.toggle('son-on', actif);
   sonBtn.setAttribute('aria-pressed', String(actif));
-  sonBtn.setAttribute('aria-label', actif ? 'Couper le son' : 'Activer le son');
+  sonBtn.setAttribute('aria-label', actif ? 'Couper la musique' : 'Activer la musique');
+  $('.son__txt', sonBtn).textContent = actif ? 'Son on' : 'Son off';
+  sonBtn.classList.remove('is-hint');
 }
 sonBtn.addEventListener('click', () => activerSon(!(window.MAFSon && MAFSon.playing)));
 let beatT;
@@ -170,6 +173,11 @@ function entrer(avecSon) {
   entre = true;
   try { sessionStorage.setItem('maf-entre', '1'); } catch (e) { /* navigation privée */ }
   if (avecSon) activerSon(true);
+  // invite discrète à activer la musique
+  if (!html.classList.contains('deja-entre')) {
+    setTimeout(() => { if (!(window.MAFSon && MAFSon.playing)) sonBtn.classList.add('is-hint'); }, 1400);
+    setTimeout(() => sonBtn.classList.remove('is-hint'), 9000);
+  }
   const intro = $('#intro');
   if (intro) { intro.classList.add('is-out'); setTimeout(() => intro.remove(), 1100); }
   document.body.classList.remove('is-locked');
@@ -182,7 +190,8 @@ function entrer(avecSon) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
 
-  $$('[data-entrer]', intro).forEach(b => b.addEventListener('click', () => entrer(b.dataset.entrer === 'son')));
+  // un clic n'importe où passe l'intro
+  intro.addEventListener('click', () => entrer(false));
   let k = 0;
   $$('.intro__w', intro).forEach(w => { k += decouperLettres(w, '', k); });
 
@@ -198,16 +207,16 @@ function entrer(avecSon) {
     if (innerHeight - f.bottom > 190) { bas.style.top = (f.bottom + 34) + 'px'; bas.style.bottom = 'auto'; }
     dessinerAnneaux(f);
 
-    if (reduit) { intro.classList.add('is-drawing', 'is-title', 'is-ready'); return; }
+    if (reduit) { intro.classList.add('is-drawing', 'is-title'); charge.then(() => entrer(false)); return; }
     requestAnimationFrame(() => intro.classList.add('is-drawing'));
     setTimeout(() => intro.classList.add('is-title'), 650);
 
-    const pct = $('#intro-pct'), t0 = performance.now(), duree = 2300;
+    const pct = $('#intro-pct'), t0 = performance.now(), duree = 1900;
     const compte = now => {
       const p = clamp((now - t0) / duree, 0, 1);
       pct.textContent = String(Math.round(p * 100)).padStart(2, '0');
       if (p < 1) requestAnimationFrame(compte);
-      else charge.then(() => { intro.classList.add('is-ready'); const b = $('[data-entrer="son"]', intro); if (b) b.focus({ preventScroll: true }); });
+      else charge.then(() => setTimeout(() => entrer(false), 250));
     };
     requestAnimationFrame(compte);
   });
@@ -633,54 +642,35 @@ const confettis = (() => {
    BILLETTERIE
    ========================================================== */
 (() => {
-  const panier = Object.fromEntries(PASSES.map(p => [p.id, 0]));
-  const MAX = 10;
   const zone = $('#tickets');
-  zone.innerHTML = PASSES.map(p => `
+  const enPromo = p => !!(p.promo && Date.now() < Date.parse(p.promo.fin));
+  zone.innerHTML = PASSES.map(p => {
+    const promo = enPromo(p);
+    const prix = promo ? p.promo.prix : p.prix;
+    return `
     <article class="ticket ${p.vip ? 'ticket--vip' : ''} reveal" data-id="${p.id}">
       <div class="ticket__main">
-        <div class="ticket__top"><span class="pill">${p.badge ? esc(p.badge) + ' · Offre spéciale' : 'Billetterie ouverte'}</span><span class="ticket__brand">MAF 2026 · 5e édition</span></div>
+        <div class="ticket__top"><span class="pill">${promo ? esc(p.promo.badge + ' · ' + p.promo.texte) : 'Billetterie ouverte'}</span><span class="ticket__brand">MAF 2026 · 5e édition</span></div>
         <div class="ticket__row">
           <div><h3 class="ticket__name">${esc(p.nom)}</h3><p class="ticket__sub">${esc(p.sub)}</p></div>
-          <div class="ticket__price">${p.ancien ? `<s>${fcfa(p.ancien)}</s>` : ''}<strong>${p.prix.toLocaleString('fr-FR')}</strong> <small>FCFA</small></div>
+          <div class="ticket__price">${promo ? `<s>${fcfa(p.prix)}</s>` : ''}<strong>${prix.toLocaleString('fr-FR')}</strong> <small>FCFA</small></div>
         </div>
         <ul class="ticket__perks">${p.perks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="ticket__barcode"><i aria-hidden="true"></i><span>Admit one · 27 &amp; 28.12</span></div>
       </div>
       <div class="ticket__stub">
         <span class="ticket__vert">Marcory Zone 4 · Abidjan</span>
-        <div class="qty">
-          <button class="qbtn" data-act="plus" aria-label="Ajouter un pass ${esc(p.nom)}">+</button>
-          <span class="qval" aria-live="polite">0</span>
-          <button class="qbtn" data-act="moins" aria-label="Retirer un pass ${esc(p.nom)}" disabled>−</button>
-        </div>
+        <a class="btn btn--orange ticket__cta" href="${BILLETTERIE_URL}" target="_blank" rel="noopener" data-cursor="Acheter" aria-label="Acheter le pass ${esc(p.nom)} sur Tikerama">Acheter</a>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
-  const maj = () => {
-    let total = 0;
-    const lignes = [];
-    PASSES.forEach(p => {
-      const q = panier[p.id], t = $(`.ticket[data-id="${p.id}"]`, zone);
-      $('.qval', t).textContent = q;
-      $('[data-act="moins"]', t).disabled = q === 0;
-      $('[data-act="plus"]', t).disabled = q >= MAX;
-      if (q) { total += q * p.prix; lignes.push(`<li><span>${q} × ${esc(p.nom)}</span><span>${fcfa(q * p.prix)}</span></li>`); }
-    });
-    $('#panier-list').innerHTML = lignes.join('') || '<li class="panier__empty">Aucun pass pour l\'instant.</li>';
-    const tot = $('#panier-total');
-    tot.textContent = fcfa(total);
-    tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump');
-    $('#panier-go').textContent = total ? `Payer ${fcfa(total)} sur Tikerama` : 'Payer sur Tikerama';
-  };
-
+  // petite fête avant de partir sur Tikerama
   zone.addEventListener('click', e => {
-    const b = e.target.closest('.qbtn');
+    const b = e.target.closest('.ticket__cta');
     if (!b) return;
-    const id = b.closest('.ticket').dataset.id, plus = b.dataset.act === 'plus';
-    panier[id] = clamp(panier[id] + (plus ? 1 : -1), 0, MAX);
-    if (plus) { const r = b.getBoundingClientRect(); confettis(r.left + r.width / 2, r.top + r.height / 2); }
-    maj();
+    const r = b.getBoundingClientRect();
+    confettis(r.left + r.width / 2, r.top + r.height / 2);
   });
 
   if (fin && !reduit) $$('.ticket', zone).forEach(t => {
@@ -695,7 +685,6 @@ const confettis = (() => {
   });
 
   $('#panier-go').href = BILLETTERIE_URL;
-  maj();
 })();
 
 /* ==========================================================

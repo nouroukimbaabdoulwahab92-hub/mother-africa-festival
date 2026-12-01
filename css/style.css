@@ -827,3 +827,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero__ed, .intro__ed { letter-spacing: .06em; font-size: .8rem; }
   .hero__ed span:last-child { display: none; }
 }
+
+/* ==========================================================
+   CORRECTIONS DE RELECTURE
+   ========================================================== */
+/* Billetterie : bouton par pass + étapes */
+.ticket__stub { align-content: center; }
+.ticket__cta { padding: 11px 16px 9px; font-size: 1rem; box-shadow: 0 4px 0 var(--rouille); }
+.etapes { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; counter-reset: none; }
+.etapes li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-weight: 500; line-height: 1.45; }
+.etapes strong { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); color: var(--nuit); font-family: var(--f-cond); font-size: 1.1rem; }
+
+/* Bouton son : libellé toujours visible + invitation */
+.son__txt { white-space: nowrap; }
+.son.is-hint { animation: invite 1.4s var(--ease) infinite; border-color: var(--orange); }
+@keyframes invite { 0%, 100% { box-shadow: 0 0 0 0 rgba(236, 106, 44, .7); } 60% { box-shadow: 0 0 0 12px rgba(236, 106, 44, 0); } }
+
+/* Intro : plus de boutons, clic pour passer */
+.intro { cursor: pointer; }
+
+@media (max-width: 760px) {
+  /* noms du line-up pleins sur mobile (plus lisibles) */
+  .pname--o { color: var(--creme); -webkit-text-stroke: 0; }
+}
+@media (max-width: 600px) {
+  .son__txt { display: inline; font-size: .95rem; }
+  .son { padding: 0 12px; gap: 6px; }
+  .ticket__stub { grid-auto-flow: column; justify-content: space-between; }
+}
+@media (max-width: 600px) {
+  .ticket__brand, .ticket__barcode span { display: none; }
+  .prow--3 { font-size: 1.75rem; }
+  .prow--4 { font-size: 1.45rem; }
+}

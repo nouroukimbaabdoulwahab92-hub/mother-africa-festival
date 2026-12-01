@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kenia&family=Love+Ya+Like+A+Sister&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
     try { if (sessionStorage.getItem('maf-entre')) document.documentElement.classList.add('deja-entre'); } catch (e) {}
@@ -33,7 +33,7 @@
     "location": { "@type": "Place", "name": "Marcory Zone 4", "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" } },
     "image": "https://nouroukimbaabdoulwahab92-hub.github.io/mother-africa-festival/assets/img/visuel-2026.jpg",
     "organizer": { "@type": "Organization", "name": "KT7 Production" },
-    "offers": { "@type": "Offer", "url": "https://maf.tikerama.com", "priceCurrency": "XOF", "price": "40000", "availability": "https://schema.org/InStock" },
+    "offers": { "@type": "Offer", "url": "https://tikerama.com/fr/evenements/mother-africa-festival-2026", "priceCurrency": "XOF", "price": "40000", "availability": "https://schema.org/InStock" },
     "performer": [
       {"@type":"MusicGroup","name":"Davido"},{"@type":"MusicGroup","name":"Quavo"},{"@type":"MusicGroup","name":"Niska"},
       {"@type":"MusicGroup","name":"Theodora"},{"@type":"MusicGroup","name":"Victony"},{"@type":"MusicGroup","name":"Emma'a"},
@@ -56,12 +56,6 @@
     </div>
     <div class="intro__bottom">
       <p class="intro__count"><span id="intro-pct">00</span>%</p>
-      <div class="intro__gate" id="intro-gate">
-        <button class="btn btn--orange btn--lg" data-entrer="son">
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Entrer avec le son
-        </button>
-        <button class="btn btn--ghost btn--lg" data-entrer="silence">Entrer sans le son</button>
-      </div>
       <p class="intro__info">27 &amp; 28 décembre 2026 · Abidjan</p>
     </div>
   </div>
@@ -97,9 +91,9 @@
       <a href="#care">Care</a>
       <a href="#infos">Infos</a>
     </nav>
-    <button class="son" id="son-toggle" aria-pressed="false" aria-label="Activer le son" data-cursor="Son">
+    <button class="son" id="son-toggle" aria-pressed="false" aria-label="Activer la musique" data-cursor="Musique">
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="son__txt">Son</span>
+      <span class="son__txt">Son off</span>
     </button>
     <a href="#billetterie" class="btn btn--orange header__cta magnetic">Prendre mon pass</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -163,7 +157,7 @@
         </figure>
         <div class="histoire__side">
         <div class="histoire__body reveal">
-          <p>Né de la vision de <strong>Kimani Tayoro</strong>, le Mother Africa Festival s'est donné une mission : apporter sa pierre à l'édifice de la culture ivoirienne et faire de la fête un moteur de développement pour la Côte d'Ivoire.</p>
+          <p>Orchestré par <strong>Kimany Tayoro</strong>, le Mother Africa Festival s'est donné une mission : apporter sa pierre à l'édifice de la culture ivoirienne et faire de la fête un moteur de développement pour la Côte d'Ivoire.</p>
           <p>Porté par <strong>KT7 Production</strong>, avec <strong>Ivory Jet Services</strong> et <strong>1xBet Côte d'Ivoire</strong>, il réunit chaque décembre des artistes du monde entier, des créateurs, des artisans et des milliers de festivaliers à Abidjan.</p>
         </div>
         <div class="stats">
@@ -210,21 +204,21 @@
         <div class="section__head">
           <p class="kicker">Billetterie</p>
           <h2 id="billets-title" class="h2 h2--xl" data-split>Prends ton pass</h2>
-          <p class="section__lead">Un pass, deux jours. Compose ton panier puis finalise le paiement sur la billetterie officielle.</p>
+          <p class="section__lead">Un pass, deux jours. Clique sur « Acheter » sous ton pass : tu arrives directement sur la billetterie officielle Tikerama pour payer.</p>
         </div>
 
         <div class="billets__layout">
           <div class="tickets" id="tickets"></div>
 
           <aside class="panier" aria-labelledby="panier-title">
-            <h3 id="panier-title" class="panier__title">Ton panier</h3>
-            <ul class="panier__list" id="panier-list"><li class="panier__empty">Aucun pass pour l'instant.</li></ul>
-            <div class="panier__total">
-              <span>Total</span>
-              <strong id="panier-total">0 FCFA</strong>
-            </div>
-            <a href="https://maf.tikerama.com" target="_blank" rel="noopener" class="btn btn--orange btn--block magnetic" id="panier-go">Payer sur Tikerama</a>
-            <p class="panier__note">Paiement sécurisé sur maf.tikerama.com, par Mobile Money ou carte. Tarifs dans la limite des stocks disponibles.</p>
+            <h3 id="panier-title" class="panier__title">Comment ça marche</h3>
+            <ol class="etapes">
+              <li><strong>1</strong><span>Clique sur « Acheter » sous ton pass.</span></li>
+              <li><strong>2</strong><span>Sur Tikerama, choisis le même pass et la quantité, puis « Continuer ».</span></li>
+              <li><strong>3</strong><span>Paie par Mobile Money ou carte : ton billet arrive sur ton téléphone.</span></li>
+            </ol>
+            <a href="https://tikerama.com/fr/evenements/mother-africa-festival-2026#ticket-section" target="_blank" rel="noopener" class="btn btn--orange btn--block magnetic" id="panier-go">Ouvrir la billetterie</a>
+            <p class="panier__note">Billetterie officielle du festival sur Tikerama. Tarifs dans la limite des stocks disponibles.</p>
             <p class="soldout-line"><span class="pill pill--out">Early Bird</span> Sold out</p>
           </aside>
         </div>
@@ -236,8 +230,8 @@
       <div class="container">
         <div class="section__head">
           <p class="kicker">Espaces privés</p>
-          <h2 id="salons-title" class="h2 h2--xl" data-split>Réservez votre salon</h2>
-          <p class="section__lead">Vivez la 5e édition anniversaire en VIP : un salon privé pour votre groupe, des bouteilles et la meilleure vue sur la scène.</p>
+          <h2 id="salons-title" class="h2 h2--xl" data-split>Réserve ton salon</h2>
+          <p class="section__lead">Vis la 5e édition anniversaire en VIP : un salon privé pour ton groupe, des bouteilles et la meilleure vue sur la scène.</p>
         </div>
         <div class="salons__grid" id="salons-grid"></div>
         <div class="salons__contact reveal">
@@ -272,7 +266,7 @@
       <div class="container revivez__grid">
         <div class="revivez__text">
           <p class="kicker">MAF 2025 · 4e édition</p>
-          <h2 id="revivez-title" class="h2 h2--xl" data-split>Revivez l'édition 2025</h2>
+          <h2 id="revivez-title" class="h2 h2--xl" data-split>Replonge dans l'édition 2025</h2>
           <p class="section__lead">Asake, Gims, Didi B, Keblack, Himra, Lamano et bien d'autres. Deux nuits de live, une foule en feu et le match Côte d'Ivoire vs Cameroun sur écran géant. Lance le film et monte le son.</p>
           <div class="revivez__ctas">
             <button class="btn btn--orange btn--lg magnetic" data-video="promo"><span aria-hidden="true">▶</span> Voir le film officiel</button>
@@ -317,10 +311,10 @@
         <div class="care__text">
           <p class="kicker">Mother Africa Care</p>
           <h2 id="care-title" class="h2 h2--xl" data-split>Le festival qui donne en retour</h2>
-          <p class="care__lead">Mother Africa Care, c'est l'engagement solidaire du festival. Le 8 octobre, l'équipe avait rendez-vous avec les pensionnaires de l'Orphelinat National de Filles de Grand-Bassam.</p>
+          <p class="care__lead">Mother Africa Care, c'est l'engagement solidaire du festival. Le 8 octobre 2026, l'équipe avait rendez-vous avec les pensionnaires de l'Orphelinat National de Filles de Grand-Bassam.</p>
           <p>Chaque pensionnaire est repartie avec son kit scolaire Mother Africa, pour aborder l'année avec tout ce qu'il faut pour réussir. Parce que l'école est une énorme chance, et que chaque petite fille mérite de la saisir.</p>
           <ul class="care__facts">
-            <li><strong>8 oct.</strong><span>Journée de solidarité</span></li>
+            <li><strong>8 oct. 2026</strong><span>Journée de solidarité</span></li>
             <li><strong>Grand-Bassam</strong><span>Orphelinat National de Filles</span></li>
             <li><strong>1 kit</strong><span>scolaire par pensionnaire</span></li>
           </ul>
@@ -450,6 +444,6 @@
 
   <script src="js/stripes.js?v=3"></script>
   <script src="js/son.js?v=3"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
