@@ -37,6 +37,14 @@ assets/           portraits, affiches, galerie, presse, care, logos, vidéos
 
 Le contenu modifiable (artistes, pass et tarifs, salons, FAQ) se trouve en haut de `js/main.js`.
 
+## Sécurité
+
+- Site 100 % statique : pas de serveur, pas de base de données, aucun formulaire ni donnée personnelle collectée.
+- HTTPS forcé par GitHub Pages (HSTS actif).
+- Politique de sécurité du contenu (CSP) : seuls les scripts du site s'exécutent ; seules Google Fonts et la carte Google sont autorisées en externe.
+- Aucun script tiers, aucune dépendance, aucun secret dans le dépôt.
+- Les achats se font uniquement sur la billetterie officielle Tikerama.
+
 ## Lancer en local
 
 Depuis le dossier du projet :

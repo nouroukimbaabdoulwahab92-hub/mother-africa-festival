@@ -2,6 +2,9 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <!-- Sécurité : seules les ressources du site, Google Fonts et la carte Google sont autorisées -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mother Africa Festival 2026 · 5e édition · 27 & 28 décembre · Abidjan</title>
   <meta name="description" content="Mother Africa Festival, 5e édition anniversaire. Davido, Quavo, Niska, Theodora, Victony et plus encore les 27 et 28 décembre 2026 à Marcory Zone 4, Abidjan, Côte d'Ivoire.">
@@ -17,10 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kenia&family=Love+Ya+Like+A+Sister&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=13">
-  <script>
-    document.documentElement.classList.replace('no-js', 'js');
-    try { if (sessionStorage.getItem('maf-entre')) document.documentElement.classList.add('deja-entre'); } catch (e) {}
-  </script>
+  <script src="js/init.js?v=1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
