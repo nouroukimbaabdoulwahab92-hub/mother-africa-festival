@@ -349,7 +349,7 @@ magnetiser();
 (() => {
   const textes = {
     '1': ARTISTES.map(a => a.nom),
-    '-1': ['27 & 28 décembre 2026', 'Abidjan', '5e édition', 'Marcory Zone 4', 'Mother Africa Festival', 'Côte d\'Ivoire']
+    '-1': ['27 & 28 décembre 2026', 'Abidjan', 'Meilleur Event Concept · Primud', '5e édition', 'Marcory Zone 4', 'Mother Africa Festival', 'Côte d\'Ivoire']
   };
   const bandes = $$('[data-band]').map(el => {
     const set = textes[el.dataset.band].map(t => `<span>${esc(t)}</span>`).join('');

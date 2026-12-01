@@ -860,3 +860,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .prow--3 { font-size: 1.75rem; }
   .prow--4 { font-size: 1.45rem; }
 }
+
+/* ==========================================================
+   DISTINCTION PRIMUD
+   ========================================================== */
+.badge-prix { position: absolute; z-index: 3; top: -34px; right: -62px; width: 132px; aspect-ratio: 1; display: block; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .45)); transform: rotate(10deg) scale(0); transition: transform .9s var(--ease-out) 1.2s; }
+.is-entered .badge-prix { transform: rotate(10deg) scale(1); }
+.badge-prix:hover { transform: rotate(0deg) scale(1.08) !important; transition-delay: 0s; }
+.badge-prix svg { width: 100%; height: 100%; overflow: visible; }
+.badge-prix__fond { fill: #f2c14e; }
+.badge-prix__filet { fill: none; stroke: var(--vert-3); stroke-width: 2; stroke-dasharray: 3 5; }
+.badge-prix__texte { font-family: var(--f-cond); font-size: 17px; text-transform: uppercase; fill: var(--vert-3); }
+.badge-prix__anneau { transform-origin: 100px 100px; animation: spin 22s linear infinite; }
+.badge-prix__coupe { fill: var(--vert-3); stroke: var(--vert-3); }
+
+.prix { margin-top: clamp(50px, 7vw, 80px); }
+.prix__carte {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center;
+  padding: clamp(28px, 4vw, 50px); border-radius: 28px; background: var(--vert-2); color: var(--creme);
+  box-shadow: 0 0 0 3px #f2c14e, 0 40px 70px -40px rgba(4, 23, 13, .9);
+}
+.prix__carte::before { content: ""; position: absolute; width: 420px; aspect-ratio: 1; left: -140px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(242, 193, 78, .28), transparent 65%); pointer-events: none; }
+.prix__carte .kicker { color: #f2c14e; }
+.prix__titre { position: relative; margin: 0; font-family: var(--f-titre); font-weight: 400; text-transform: uppercase; line-height: .92; font-size: clamp(2.4rem, 5.6vw, 4.6rem); color: #f2c14e; }
+.prix__sous { margin: 10px 0 18px; font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .12em; font-size: 1.2rem; }
+.prix__texte p:last-child { margin: 0; font-size: 1.1rem; opacity: .9; }
+.prix__photos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.prix__photos figure { margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; border: 3px solid var(--creme); cursor: zoom-in; transition: transform .5s var(--ease-out); }
+.prix__photos figure:first-child { transform: rotate(-3deg) translateY(10px); }
+.prix__photos figure:last-child { transform: rotate(3deg) translateY(-10px); }
+.prix__photos figure:hover { transform: rotate(0) scale(1.04); }
+.prix__photos img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+@media (max-width: 960px) {
+  .prix__carte { grid-template-columns: 1fr; }
+  .badge-prix { width: 104px; right: -26px; top: -46px; }
+}
+@media (max-width: 600px) {
+  .badge-prix { width: 86px; right: -14px; top: -40px; }
+}
+.mobilebar strong { white-space: nowrap; }
+@media (max-width: 600px) {
+  .badge-prix { width: 76px; right: -10px; top: -54px; }
+  .mobilebar strong { font-size: 1rem; padding: 11px 14px 9px; }
+  .mobilebar span { font-size: .8rem; }
+}
