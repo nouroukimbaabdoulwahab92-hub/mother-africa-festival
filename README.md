@@ -43,6 +43,7 @@ Le contenu modifiable (artistes, pass et tarifs, salons, FAQ) se trouve en haut 
 - HTTPS forcé par GitHub Pages (HSTS actif).
 - Politique de sécurité du contenu (CSP) : seuls les scripts du site s'exécutent ; seules Google Fonts et la carte Google sont autorisées en externe.
 - Aucun script tiers, aucune dépendance, aucun secret dans le dépôt.
+- E-mail et numéros de téléphone absents du code en clair : ils sont reconstitués dans le navigateur, ce qui les cache aux robots qui aspirent les contacts pour le spam.
 - Les achats se font uniquement sur la billetterie officielle Tikerama.
 
 ## Lancer en local

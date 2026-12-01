@@ -47,11 +47,27 @@ const FAQ = [
   { q: 'Où et quand se déroule le festival ?', r: 'Le Mother Africa Festival 2026 a lieu le dimanche 27 et le lundi 28 décembre 2026 à Marcory Zone 4, Abidjan, Côte d\'Ivoire. Début le dimanche à 12h.' },
   { q: 'Comment acheter mon pass ?', r: 'Clique sur « Acheter » sous ton pass : tu arrives sur la page billets officielle du festival sur Tikerama. Choisis le même pass et la quantité, puis paie par Mobile Money ou par carte. Ton billet électronique arrive directement sur ton téléphone.' },
   { q: 'Mon pass est-il valable les deux jours ?', r: 'Oui. Les pass Grand public et VIP debout donnent accès aux deux jours du festival.' },
-  { q: 'Comment réserver un salon VIP ou VVIP ?', r: 'Appelle ou écris sur WhatsApp au +225 05 08 25 23 18. Les salons sont prévus pour 8 personnes (VIP) ou 10 personnes (VVIP). Les VVIP sont sold out.' },
-  { q: 'Je veux tenir un stand, qui contacter ?', r: 'Artisan, marque de mode ou restaurateur : écris à motherafricafestival@gmail.com ou appelle le +225 07 58 29 79 10.' },
+  { q: 'Comment réserver un salon VIP ou VVIP ?', r: 'Appelle ou écris sur WhatsApp au {tel-salons}. Les salons sont prévus pour 8 personnes (VIP) ou 10 personnes (VVIP). Les VVIP sont sold out.' },
+  { q: 'Je veux tenir un stand, qui contacter ?', r: 'Artisan, marque de mode ou restaurateur : écris à {mail} ou appelle le {tel-stands}.' },
   { q: 'Y a-t-il une after party ?', r: 'Oui : Drift, l\'after party officielle, le 29 décembre 2026 de 23h à 06h au Muse Club, Abidjan. DJ set et showcase de Triangle des Bermudes avec un invité spécial.' },
   { q: 'Qu\'est-ce que Mother Africa Care ?', r: 'C\'est l\'engagement solidaire du festival. Le 8 octobre 2026, l\'équipe a remis un kit scolaire Mother Africa à chaque pensionnaire de l\'Orphelinat National de Filles de Grand-Bassam. Suis les actions sur Instagram : @motherafrica.care.' }
 ];
+
+/* Coordonnées protégées contre les robots qui aspirent les e-mails et numéros :
+   elles ne figurent jamais en clair dans le code et sont reconstituées dans le navigateur. */
+const CONTACT = (() => {
+  const r = s => [...s].reverse().join('');
+  return {
+    mail: r('lavitsefacirfarehtom') + String.fromCharCode(64) + r('moc.liamg'),
+    'tel-salons': r('8132528050'),
+    'tel-stands': r('0197928570')
+  };
+})();
+const telJoli = n => '+225 ' + n.match(/../g).join(' ');
+const avecContacts = txt => txt
+  .replace('{mail}', CONTACT.mail)
+  .replace('{tel-salons}', telJoli(CONTACT['tel-salons']))
+  .replace('{tel-stands}', telJoli(CONTACT['tel-stands']));
 
 // Affiches officielles HD disponibles (assets/affiches/<id>.jpg), montrées dans la fiche artiste
 const AFFICHES = new Set(['davido', 'quavo', 'heaven-sam', 'niska', 'theodora', 'victony', 'emmaa', 'l2b', 'la-mano', 'triangle', 'trk', 'la-b7', 'miimii-kds', 'ntaba2london', '1t1-theomaa']);
@@ -699,7 +715,23 @@ $('#salons-grid').innerHTML = SALONS.map(s => `
     <p class="salon__price">${s.prix.toLocaleString('fr-FR')} <small>FCFA</small></p>
   </article>`).join('');
 
-$('#faq').innerHTML = FAQ.map((f, i) => `<details class="reveal" ${i === 0 ? 'open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.r)}</p></details>`).join('');
+$('#faq').innerHTML = FAQ.map((f, i) => `<details class="reveal" ${i === 0 ? 'open' : ''}><summary>${esc(f.q)}</summary><p>${esc(avecContacts(f.r))}</p></details>`).join('');
+
+/* Liens de contact reconstitués */
+$$('[data-contact]').forEach(a => {
+  const t = a.dataset.contact;
+  if (t === 'mail' || t === 'mail-lien') {
+    a.href = 'mailto:' + CONTACT.mail;
+    if (t === 'mail') a.textContent = CONTACT.mail;
+  } else if (t === 'tel-salons' || t === 'tel-stands') {
+    a.href = 'tel:+225' + CONTACT[t];
+    a.textContent = telJoli(CONTACT[t]);
+  } else if (t === 'wa-salons') {
+    a.href = 'https://wa.me/225' + CONTACT['tel-salons'];
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+});
 $$('#faq details').forEach(d => d.addEventListener('toggle', () => {
   if (d.open) $$('#faq details').forEach(o => { if (o !== d) o.open = false; });
 }));
